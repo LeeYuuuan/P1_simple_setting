@@ -170,6 +170,8 @@ class Scene:
         lams = np.array([max(0.0, float(u.lam)) for u in self.users], dtype=np.float64)
         ks = self.rng.poisson(lams * float(dt)) if lams.size > 0 else []
 
+        
+
         for u, k in zip(self.users, ks):
             # enqueue k packets stamped at current 'now'
             for _ in range(int(k)):
@@ -186,4 +188,5 @@ class Scene:
         # advance global time
         self.now = now + float(dt)
 
+        
 

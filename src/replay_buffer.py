@@ -1,5 +1,4 @@
 # replay_buffer.py
-import random
 import numpy as np
 
 class ReplayBuffer:
@@ -9,9 +8,9 @@ class ReplayBuffer:
         self.size = 0
         self.state = np.zeros((capacity, state_dim), dtype=np.float32)
         self.action = np.zeros((capacity, action_dim), dtype=np.float32)
-        self.reward = np.zeros((capacity, 1), dtype=np.float32)
+        self.reward = np.zeros((capacity,), dtype=np.float32)       # 1D
         self.next_state = np.zeros((capacity, state_dim), dtype=np.float32)
-        self.done = np.zeros((capacity, 1), dtype=np.float32)
+        self.done = np.zeros((capacity,), dtype=np.float32)         # 1D
 
     def add(self, s, a, r, s2, d):
         idx = self.ptr % self.capacity
@@ -26,11 +25,11 @@ class ReplayBuffer:
     def sample(self, batch_size):
         idxs = np.random.choice(self.size, batch_size, replace=False)
         return (
-            self.state[idxs],
-            self.action[idxs],
-            self.reward[idxs],
-            self.next_state[idxs],
-            self.done[idxs],
+            self.state[idxs],          # (B,S)
+            self.action[idxs],         # (B,A)
+            self.reward[idxs],         # (B,)
+            self.next_state[idxs],     # (B,S)
+            self.done[idxs],           # (B,)
         )
 
     def __len__(self):

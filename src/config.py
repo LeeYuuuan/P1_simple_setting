@@ -49,4 +49,4 @@ class UAVGenCfg:
         # assert self.min_sep >= 0 and self.cov_radius >= 0 and self.base_rate >= 0
 @dataclass(frozen=True)
 class AirshipCfg:
-    pos: Tuple[float, float] = (200.0, 200.0) 
+    pos: Tuple[float, float] = (300.0, 300.0) 
